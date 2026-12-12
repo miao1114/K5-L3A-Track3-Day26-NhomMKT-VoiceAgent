@@ -91,13 +91,21 @@ def test_latency_command_reports_session(tmp_path, capsys):
     log = TranscriptLogger("abc", tmp_path)
     log.write("config", "cấu hình phiên", config={"VAD_STOP_SECS": 0.6})
     log.write("user", "học phí đóng khi nào")
-    log.write("latency", "2.00s", secs=2.0, ttfb={"stt": 0.5})
-    log.write("latency", "1.00s", secs=1.0, ttfb={})
+    log.write("latency", "2.00s", secs=2.0, ttfb={"stt": 0.5, "llm": 0.9})
+    log.write("latency", "1.00s", secs=1.0, ttfb={"llm": 0.7})
     log.write("cutoff", "nói tiếp", gap=0.5)
     assert main(["latency", "--turns", str(log.path)]) == 0
     out = capsys.readouterr().out
     assert "VAD_STOP_SECS=0.6" in out and "TB 1.50s" in out and "p90 2.00s" in out
     assert "cắt lời: 1" in out and "học phí đóng khi nào" in out
+
+
+def test_greeting_after_noise_is_not_counted_as_a_turn(tmp_path):
+    log = TranscriptLogger("abc", tmp_path)
+    log.write("latency", "0.41s", secs=0.41, ttfb={"tts": 0.7})
+    log.write("latency", "4.00s", secs=4.0, ttfb={"llm": 1.5, "tts": 1.5})
+    summary = summarize(log.path)
+    assert summary["turns"] == 1 and summary["mean"] == 4.0
 
 
 def test_latency_command_without_measurements_fails(tmp_path, capsys):

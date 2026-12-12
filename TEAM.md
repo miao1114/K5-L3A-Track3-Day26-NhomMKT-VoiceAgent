@@ -71,11 +71,12 @@ mình, rồi tự viết.
   - CP3: thử `KB_MIN_SCORE` 0.15 / 0.2 / 0.25 / 0.3, kết quả lần lượt 88% / 92% / 75% / 62%, nên giữ 0.2. `KB_TOP_K` không ảnh hưởng chỉ số này vì eval chỉ xét kết quả đầu tiên.
   - CP3: còn 2 câu sai, giữ lại trong bộ eval: "muốn ra trường thì phải đủ những gì" (không tìm thấy) và "kết quả trận bóng đá tối qua thế nào" (khớp nhầm chữ "kết quả" ở mục bảo lưu). Trên 17 câu kiểm chứng riêng (`voice-agent eval --path eval/heldout.json`), số câu đúng chỉ tăng từ 7 lên 9.
   - CP4: viết `src/voice_agent/latency.py`, lệnh `voice-agent latency` và `tests/test_latency.py` để đo latency và số lần bị cắt lời tự động.
-  - CP4: *(Cập nhật sau khi đo đủ 4 cấu hình bằng giọng nói)*
+  - CP4: đo 4 cấu hình bằng giọng nói, mỗi cấu hình 6 câu hỏi chung. Latency trung bình: baseline 4.74 giây, `VAD_STOP_SECS=0.6` 4.82 giây, `VAD_STOP_SECS=1.0` 5.66 giây, `LLM_MODEL=gpt-4.1` 3.92 giây. Chốt `VAD_STOP_SECS=0.2` + `LLM_MODEL=gpt-4.1` (đúng 6/6, không bị cắt lời).
 - **Commit / file chính:** `eval/questions.json`, `knowledge/faq.md` (heading), `src/voice_agent/latency.py`, `tests/test_latency.py`, `ARCHITECTURE.md` (Mục 4 & 6)
 - **Điều học được:**
   - Điểm eval cao chưa chắc là retrieval tốt: câu hỏi càng giống heading thì điểm càng đẹp. Tìm kiếm từ khóa yếu với từ đồng nghĩa, và thêm từ vào heading này có thể kéo nhầm câu của heading khác.
-  - *(Bổ sung trade-off độ trễ và cắt lời sau CP4)*
+  - Tăng `VAD_STOP_SECS` chắc chắn làm bot chậm hơn nhưng chưa chắc bớt cắt lời, vì smart-turn mới là bên quyết định người dùng đã nói xong.
+  - Phải đọc log từng lượt thay vì chỉ nhìn số trung bình: log cho thấy có lượt STT nghe sai, có lượt LLM bỏ qua tool và tự thêm thông tin.
 
 ## NguyenNghiemKhanhTiep-2A2026
 

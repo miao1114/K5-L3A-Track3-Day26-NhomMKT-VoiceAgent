@@ -85,7 +85,8 @@ def mean(values: list[float]) -> float:
 def summarize(path: Path) -> dict[str, object]:
     """Tổng hợp một file transcript (một phiên = một cấu hình)."""
     records = read_transcript(path)
-    turns = [r for r in records if r["role"] == "latency"]
+    # Không có TTFB của LLM = bot đang đọc câu chào (tiếng ồn lúc chào bị tính thành một lượt).
+    turns = [r for r in records if r["role"] == "latency" and "llm" in r["ttfb"]]
     secs = [r["secs"] for r in turns]
     ttfb = {
         kind: mean(values)

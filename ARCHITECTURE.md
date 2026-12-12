@@ -31,14 +31,14 @@ Loa ◄── WebRTC ◄──────── TTS ◄──┘
 
 ## 2. Thành phần và cấu hình chốt
 
-*(Cấu hình khởi tạo ban đầu từ `.env.example`; các tham số tối ưu cuối cùng sẽ được chốt sau thí nghiệm CP4 ở Mục 4.)*
+Cấu hình chốt = `.env.example` + `LLM_MODEL=gpt-4.1` (số liệu và lý do ở Mục 4).
 
 | Thành phần | Provider / model | Tham số chính | Lý do chọn |
 | --- | --- | --- | --- |
 | STT | OpenAI `gpt-4o-transcribe` | `AGENT_LANGUAGE=vi` | Nhận dạng tiếng Việt tốt, dễ cấu hình chung một `OPENAI_API_KEY` |
-| LLM | OpenAI `gpt-4.1-mini` | `LLM_TEMPERATURE=0.3`, `LLM_MAX_TOKENS=300` | Phản hồi nhanh (TTFB thấp), hỗ trợ function calling ổn định, bám sát tài liệu |
+| LLM | OpenAI `gpt-4.1` | `LLM_TEMPERATURE=0.3`, `LLM_MAX_TOKENS=300` | Trả lời đúng 6/6 câu thử và có latency thấp nhất trong 4 cấu hình đã đo |
 | TTS | OpenAI `gpt-realtime-2.1-mini` | `TTS_VOICE=marin`, `TTS_SPEED=1.0` | Giọng đọc tự nhiên, hỗ trợ `TTS_INSTRUCTIONS` tiếng Việt rõ ràng |
-| VAD / turn-taking | Silero VAD | `VAD_STOP_SECS=0.2` (cần tune ở CP4), `VAD_CONFIDENCE=0.7`, `ALLOW_INTERRUPTIONS=true` | Hỗ trợ phát hiện ngắt lời (barge-in) và kiểm soát độ trễ chờ hết lượt |
+| VAD / turn-taking | Silero VAD | `VAD_STOP_SECS=0.2`, `VAD_CONFIDENCE=0.7`, `ALLOW_INTERRUPTIONS=true` | Hỗ trợ ngắt lời (barge-in); tăng lên 0.6 hoặc 1.0 làm chậm hơn mà không giảm số lần cắt lời |
 | Knowledge base | `knowledge/faq.md` (16 mục tự biên soạn) | `KB_TOP_K=3`, `KB_MIN_SCORE=0.2` | Độ dài câu trả lời 1–3 câu, không markdown, tối ưu cho TTS đọc thành tiếng |
 
 ## 3. Grounding và an toàn
@@ -57,8 +57,10 @@ của STT/LLM/TTS cho mỗi phiên.
 
 - *Latency*: từ lúc người dùng thật sự ngừng nói (gồm cả `VAD_STOP_SECS`) đến lúc bot bắt đầu phát
   tiếng ở server, chưa gồm thời gian trình duyệt phát ra loa.
-- *Bị cắt lời*: người dùng nói tiếp trong vòng 2 giây sau khi agent cho là đã hết lượt; người đo
-  đối chiếu lại bằng tai.
+- *Bị cắt lời*: người dùng nói tiếp trong vòng 2 giây sau khi agent cho là đã hết lượt. Đây là
+  số đếm tự động từ log, không phải đếm bằng tai.
+- *Latency TB* tính trên mọi lượt nói của phiên, kể cả lượt STT nghe sai. TTFB của STT đã gồm
+  `VAD_STOP_SECS`, nên không cộng thẳng các TTFB để ra latency.
 
 **Bộ câu hỏi chung.** Mỗi cấu hình là một phiên mới, hỏi đúng 6 câu sau qua micro, mỗi lần chỉ đổi
 một tham số:
@@ -72,12 +74,33 @@ một tham số:
 
 | # | Thay đổi so với baseline | Latency TB (s) | Số lần bị cắt lời | Đúng / tổng | Nhận xét |
 | --- | --- | ---: | ---: | ---: | --- |
-| 0 | Baseline (`.env.example`) | TODO | TODO | TODO | TODO |
-| 1 | `VAD_STOP_SECS=0.6` | TODO | TODO | TODO | TODO |
-| 2 | `VAD_STOP_SECS=1.0` | TODO | TODO | TODO | TODO |
-| 3 | `LLM_MODEL=gpt-4.1` | TODO | TODO | TODO | TODO |
+| 0 | Baseline (`.env.example`) | 4.74 (p90 6.37) | 0 | 6/6 | Câu 2 ngập ngừng vẫn được ghép đủ. Câu 6 bị STT nghe thành "vé buổi chiếu" nhưng bot vẫn từ chối đúng. Một phiên trước đó bị ngắt sau câu 1 bởi lượt nói không rõ lời nên đo lại từ đầu (phiên hỏng có 1 lần cắt lời, không tính vào bảng) |
+| 1 | `VAD_STOP_SECS=0.6` | 4.82 (p90 6.89) | 1 | 5/6 | Câu 4 bị cắt, phải hỏi lại. Câu 2 sai grounding: LLM không gọi `search_knowledge` và tự thêm "mang theo giấy tờ tùy thân" |
+| 2 | `VAD_STOP_SECS=1.0` | 5.66 (p90 5.84) | 1 | 4/6 | Chậm nhất. STT nghe sai 2 lượt liên tiếp (ra chữ nước ngoài), bot hỏi lại; câu 3 và 4 không có câu trả lời trong log. Lần cắt lời xảy ra lúc nói chen câu chào |
+| 3 | `LLM_MODEL=gpt-4.1` | 3.92 (p90 4.65) | 0 | 6/6 | STT nghe sai 1 lượt, bot hỏi lại và câu 4 đúng ở lần nói thứ hai |
 
-Kết luận cấu hình chốt và trade-off: TODO
+Các lượt STT nghe sai chỉ gọi LLM một lần nên ngắn hơn và kéo trung bình xuống. Nếu chỉ tính lượt có
+tra cứu `search_knowledge` (LLM được gọi hai lần, TTFB LLM cộng dồn > 1 giây):
+
+| Cấu hình | Số lượt có tra cứu | Latency TB (s) |
+| --- | ---: | ---: |
+| #0 `VAD_STOP_SECS=0.2`, `gpt-4.1-mini` | 6 | 4.74 |
+| #1 `VAD_STOP_SECS=0.6` | 6 | 5.34 |
+| #2 `VAD_STOP_SECS=1.0` | 4 | 5.60 |
+| #3 `VAD_STOP_SECS=0.2`, `gpt-4.1` | 6 | 4.09 |
+
+**Kết luận:** chốt cấu hình #3 (`VAD_STOP_SECS=0.2`, `LLM_MODEL=gpt-4.1`).
+
+- **VAD:** tăng từ 0.2 lên 1.0 làm chậm thêm khoảng 0.9 giây nhưng không giảm số lần cắt lời (0 → 1). Ở mức
+  0.2, câu 2 có chỗ ngập ngừng vẫn được ghép đủ, nhờ mô hình smart-turn của Pipecat quyết định thời điểm hết lượt.
+- **LLM:** `gpt-4.1` đúng 6/6 và nhanh hơn baseline khoảng 0.65 giây ở lượt có tra cứu. Điều này ngược với dự
+  đoán model nhỏ sẽ nhanh hơn. Baseline có một lượt TTFB LLM tới 3.3 giây, nên một phần chênh lệch có thể do
+  tải của provider lúc đo. Đổi lại, `gpt-4.1` có giá token cao hơn `gpt-4.1-mini`.
+- **Grounding:** `gpt-4.1-mini` có một lần bỏ qua tool và thêm chi tiết ngoài tài liệu (#1, câu 2); chưa thấy lỗi
+  này ở `gpt-4.1`.
+- **Giới hạn:** mỗi cấu hình chỉ có một phiên với 6–9 lượt và một người nói, nên chênh lệch nhỏ chưa đủ tin cậy.
+  Latency 4–5 giây vẫn chậm cho hội thoại. STT đôi khi nghe tiếng Việt thành ngôn ngữ khác ở mọi cấu hình, tuning
+  VAD và LLM không sửa được lỗi này.
 
 ## 5. Failure policy
 
