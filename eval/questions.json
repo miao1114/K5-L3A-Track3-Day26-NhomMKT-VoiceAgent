@@ -1,12 +1,18 @@
 [
-  {"question": "voice agent là cái gì vậy", "expect": "Voice agent là gì?"},
-  {"question": "pipeline cascade hoạt động ra sao", "expect": "Pipeline cascade STT LLM TTS hoạt động như thế nào?"},
-  {"question": "STT là gì", "expect": "Speech-to-Text STT là gì?"},
-  {"question": "tổng hợp giọng nói text to speech", "expect": "Text-to-Speech TTS là gì?"},
-  {"question": "VAD dùng để làm gì", "expect": "VAD phát hiện giọng nói là gì?"},
-  {"question": "do tre cua voice agent", "expect": "Độ trễ latency trong voice agent là gì?"},
-  {"question": "cách giảm độ trễ cho bot", "expect": "Làm sao để giảm độ trễ?"},
-  {"question": "ngắt lời bot khi nó đang nói", "expect": "Barge-in hay ngắt lời là gì?"},
-  {"question": "giá vàng hôm nay bao nhiêu", "expect": null},
-  {"question": "thời tiết Hà Nội ngày mai", "expect": null}
+  {"question": "bao giờ thì đăng ký tín chỉ học kỳ mới", "expect": "Thời gian đăng ký tín chỉ và điều chỉnh môn học là khi nào?"},
+  {"question": "muốn hủy môn sau khi đăng ký thì làm sao", "expect": "Làm sao để rút học phần sau khi đã đăng ký?"},
+  {"question": "han chot dong hoc phi la khi nao", "expect": "Học phí được đóng bằng cách nào và hạn chót là bao giờ?"},
+  {"question": "điều kiện bảo lưu kết quả học tập", "expect": "Điều kiện để xin bảo lưu kết quả học tập là gì?"},
+  {"question": "nghỉ học bao nhiêu buổi thì bị cấm thi", "expect": "Quy định về điểm danh và tỷ lệ vắng mặt tối đa như thế nào?"},
+  {"question": "diem trung binh bao nhieu bi canh bao hoc vu", "expect": "Khi nào sinh viên bị cảnh báo học vụ?"},
+  {"question": "bị điểm F thì đăng ký học lại thế nào", "expect": "Sinh viên muốn học cải thiện điểm hoặc học lại thì đăng ký ra sao?"},
+  {"question": "làm sao để nhận học bổng khuyến khích học tập", "expect": "Điều kiện để nhận học bổng khuyến khích học tập là gì?"},
+  {"question": "mất thẻ sinh viên thì cấp lại ở đâu", "expect": "Thủ tục làm lại thẻ sinh viên khi bị mất như thế nào?"},
+  {"question": "điều kiện xét tốt nghiệp cho sinh viên năm cuối", "expect": "Sinh viên năm cuối cần điều kiện gì để được xét tốt nghiệp?"},
+  {"question": "thực tập tốt nghiệp kéo dài mấy tuần", "expect": "Quy định về thực tập tốt nghiệp bắt buộc ra sao?"},
+  {"question": "muốn chuyển ngành học thì cần điểm bao nhiêu", "expect": "Sinh viên muốn chuyển ngành học cần đáp ứng yêu cầu gì?"},
+  {"question": "dang ky o ky tuc xa vao thang may", "expect": "Thủ tục đăng ký ở ký túc xá như thế nào?"},
+  {"question": "giá vé gửi xe máy ở siêu thị gần trường", "expect": null},
+  {"question": "kết quả trận bóng đá tối qua bao nhiêu", "expect": null},
+  {"question": "cách nấu phở bò ngon tại nhà", "expect": null}
 ]
