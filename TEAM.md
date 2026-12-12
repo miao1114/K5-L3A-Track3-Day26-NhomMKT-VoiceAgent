@@ -11,7 +11,7 @@ Lớp (L3A / L3B): L3A
 | --- | --- | --- | --- | --- |
 | 1 | Nguyễn Đức Minh | 2A20260365 | Trưởng nhóm | CP1 & CP2: Thiết lập cấu hình, chọn domain Hỗ trợ Sinh viên & Quy chế Học vụ, viết `knowledge/faq.md` (16 mục), viết `ARCHITECTURE.md` (mục 1, 2, 3, 5, 6), tạo khung `eval/questions.json`, phân công & tổng hợp `TEAM.md` |
 | 2 | Nguyễn Trần Anh Khôi | 2A202603422 | Thành viên | CP3 & CP4: Hoàn thiện bộ câu hỏi `eval/questions.json` (≥ 15 câu đa dạng văn nói/không dấu, ≥ 3 ngoài phạm vi, `voice-agent eval` ≥ 80%); chạy thí nghiệm tuning ≥ 3 cấu hình, đo latency thực tế và hoàn thiện mục 4 `ARCHITECTURE.md` |
-| 3 | Nguyễn Nghiêm Khánh Tiệp | 2A2026 | Thành viên | CP5: Hỏi bằng giọng nói toàn bộ bộ eval trên cấu hình chốt, điền `docs/EVALUATION.md` từ `logs/transcript-*.jsonl`, cập nhật cột kiểm tra mục 5 `ARCHITECTURE.md`, quay video demo 1–2 phút, điền `report/README.md` và kiểm tra `voice-agent submission-check` |
+| 3 | Nguyễn Nghiêm Khánh Tiệp | 2A202603863 | Thành viên | CP5: Hỏi bằng giọng nói toàn bộ bộ eval trên cấu hình chốt, điền `docs/EVALUATION.md` từ `logs/transcript-*.jsonl`, cập nhật cột kiểm tra mục 5 `ARCHITECTURE.md`, quay video demo 1–2 phút, điền `report/README.md` và kiểm tra `voice-agent submission-check` |
 
 ## Kế hoạch phân công chi tiết cho 2 thành viên còn lại
 
@@ -27,7 +27,7 @@ Lớp (L3A / L3B): L3A
    - Điền đầy đủ bảng kết quả, kết luận cấu hình chốt (trade-off độ trễ vs. cắt lời) vào **Mục 4** và thông số máy/mạng vào **Mục 6** của `ARCHITECTURE.md` (xóa hết `TODO` ở Mục 4).
    - *(Tuỳ chọn cộng điểm)*: Thực hiện 1 bài trong `docs/advanced/` (ví dụ Bài C: Đo latency tự động hoặc Bài A: Embedding retrieval) kèm test mới.
 
-### Thành viên 3: Nguyễn Nghiêm Khánh Tiệp (`2A2026`) — CP5 (Đánh giá End-to-End, Video Demo & Nộp bài)
+### Thành viên 3: Nguyễn Nghiêm Khánh Tiệp (`2A202603863`) — CP5 (Đánh giá End-to-End, Video Demo & Nộp bài)
 
 1. **Đánh giá End-to-End bằng giọng nói (`docs/EVALUATION.md`):**
    - Dùng cấu hình chốt từ Thành viên 2, chạy `voice-agent run` và hỏi bằng giọng nói toàn bộ các câu trong `eval/questions.json`.
@@ -78,7 +78,7 @@ mình, rồi tự viết.
   - Tăng `VAD_STOP_SECS` chắc chắn làm bot chậm hơn nhưng chưa chắc bớt cắt lời, vì smart-turn mới là bên quyết định người dùng đã nói xong.
   - Phải đọc log từng lượt thay vì chỉ nhìn số trung bình: log cho thấy có lượt STT nghe sai, có lượt LLM bỏ qua tool và tự thêm thông tin.
 
-## NguyenNghiemKhanhTiep-2A2026
+## NguyenNghiemKhanhTiep-2A202603863
 
 - Phần việc đã làm:
   - Chạy lại `voice-agent eval` trên cấu hình chốt: 92% (22/24), điền Mục 1 `docs/EVALUATION.md`.
@@ -89,4 +89,7 @@ mình, rồi tự viết.
     `docs/EVALUATION.md`. Phiên này chạy nhầm `gpt-4.1-mini` do `.env` có hai dòng `LLM_MODEL`.
   - Điền cột kiểm tra Mục 5 `ARCHITECTURE.md` cho cả 5 tình huống.
 - Commit / file chính: `docs/EVALUATION.md`, `report/README.md`, `ARCHITECTURE.md` (Mục 5)
-- Điều học được: *(Cập nhật sau khi hoàn thành)*
+- Điều học được: 
+   - Cách quay video demo cũng như thực hiện luồng End-to-End như 1 người dùng thực thụ.
+   - Cần tỉ mỉ test các trường hợp để check xem hệ thống trả lời đã phù hợp hay chưa
+
