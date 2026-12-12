@@ -106,10 +106,10 @@ tra cứu `search_knowledge` (LLM được gọi hai lần, TTFB LLM cộng dồ
 
 | Tình huống | Hành vi mong muốn | Đã kiểm tra? |
 | --- | --- | --- |
-| Câu hỏi ngoài tài liệu | `search_knowledge` trả `found=false`, bot từ chối lịch sự và gợi ý chủ đề khác | TODO |
-| STT nghe sai / câu mơ hồ | Bot hỏi lại một câu ngắn để làm rõ (theo quy tắc 6 trong `prompts.py`) | TODO |
+| Câu hỏi ngoài tài liệu | `search_knowledge` trả `found=false`, bot từ chối lịch sự và gợi ý chủ đề khác | Có. `voice-agent eval`: 4/5 câu ngoài phạm vi trả `found=false`; câu "kết quả trận bóng đá" khớp nhầm mục bảo lưu (xem Lỗi 3 trong `docs/EVALUATION.md`). Bằng giọng nói ở CP4: câu "giá vé gửi xe máy" bị từ chối đúng ở cả 4 cấu hình |
+| STT nghe sai / câu mơ hồ | Bot hỏi lại một câu ngắn để làm rõ (theo quy tắc 6 trong `prompts.py`) | Có. Ở CP4, cấu hình #2 và #3 có lượt STT ra chữ nước ngoài; bot hỏi lại và không đoán câu trả lời |
 | Người dùng ngắt lời | Khi `ALLOW_INTERRUPTIONS=true`, Silero VAD phát hiện giọng nói mới và dừng phát TTS ngay lập tức | TODO |
-| Provider lỗi 401/429/timeout | `voice-agent check --online` phát hiện trước khi chạy; khi runtime cần kiểm tra log terminal và key/quota | TODO |
+| Provider lỗi 401/429/timeout | `voice-agent check --online` phát hiện trước khi chạy; khi runtime cần kiểm tra log terminal và key/quota | Một phần. `tests/test_config.py` kiểm tra thiếu key hoặc key mẫu bị báo lỗi trước khi chạy. Chưa gặp 429/timeout thật trong các phiên đo |
 | Người dùng im lặng lâu | Bot giữ kết nối chờ lượt mới; không tự bịa câu trả lời | TODO |
 
 ## 6. Reproducibility

@@ -2,9 +2,9 @@
 
 ## Người nộp
 
-- Họ tên và MSSV (hoặc tên nhóm):
-- Lớp (L3A / L3B):
-- Domain đã chọn:
+- Họ tên và MSSV (hoặc tên nhóm): NhomMKT (thành viên xem [`TEAM.md`](../TEAM.md))
+- Lớp (L3A / L3B): L3A
+- Domain đã chọn: Hỗ trợ sinh viên và quy chế học vụ
 
 ## Video demo
 
@@ -17,6 +17,6 @@ Link video: <dán link Google Drive vào đây>
 
 | Công cụ | Dùng cho phần nào |
 | --- | --- |
-| | |
+| Claude Code | CP5: chạy `voice-agent eval`, soạn phân tích lỗi trong `docs/EVALUATION.md` và cột kiểm tra Mục 5 `ARCHITECTURE.md` từ số liệu đo ở CP4 |
 
 Không dùng AI thì ghi "Không sử dụng".
