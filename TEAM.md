@@ -84,6 +84,9 @@ mình, rồi tự viết.
   - Chạy lại `voice-agent eval` trên cấu hình chốt: 92% (22/24), điền Mục 1 `docs/EVALUATION.md`.
   - Phân tích 3 lỗi (STT nghe sai ngôn ngữ, `gpt-4.1-mini` tự thêm thông tin, retrieval lệch cách
     nói) ở Mục 4 `docs/EVALUATION.md`, có chỉ ra stopword "ra" làm mất cụm "ra trường".
-  - Điền cột kiểm tra Mục 5 `ARCHITECTURE.md` cho các tình huống đã có bằng chứng.
+  - Hỏi bằng giọng nói đủ 24 câu của bộ eval, thử ngắt lời và im lặng trong cùng phiên `d405e161`:
+    đúng tài liệu 18/19, từ chối đúng 5/5, 1 câu bịa, latency trung bình 4.18 giây. Điền Mục 2, 3
+    `docs/EVALUATION.md`. Phiên này chạy nhầm `gpt-4.1-mini` do `.env` có hai dòng `LLM_MODEL`.
+  - Điền cột kiểm tra Mục 5 `ARCHITECTURE.md` cho cả 5 tình huống.
 - Commit / file chính: `docs/EVALUATION.md`, `report/README.md`, `ARCHITECTURE.md` (Mục 5)
 - Điều học được: *(Cập nhật sau khi hoàn thành)*

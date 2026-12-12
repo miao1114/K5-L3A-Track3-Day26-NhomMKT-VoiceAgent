@@ -17,6 +17,6 @@ Link video: <dán link Google Drive vào đây>
 
 | Công cụ | Dùng cho phần nào |
 | --- | --- |
-| Claude Code | CP5: chạy `voice-agent eval`, soạn phân tích lỗi trong `docs/EVALUATION.md` và cột kiểm tra Mục 5 `ARCHITECTURE.md` từ số liệu đo ở CP4 |
+| Claude Code | CP5: chạy `voice-agent eval`, đọc transcript phiên giọng nói để soạn bảng và phân tích lỗi trong `docs/EVALUATION.md`, điền cột kiểm tra Mục 5 `ARCHITECTURE.md`, viết hướng dẫn chạy phiên đánh giá. Phiên giọng nói do thành viên tự nói và tự đo |
 
 Không dùng AI thì ghi "Không sử dụng".

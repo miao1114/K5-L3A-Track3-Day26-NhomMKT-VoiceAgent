@@ -106,11 +106,11 @@ tra cứu `search_knowledge` (LLM được gọi hai lần, TTFB LLM cộng dồ
 
 | Tình huống | Hành vi mong muốn | Đã kiểm tra? |
 | --- | --- | --- |
-| Câu hỏi ngoài tài liệu | `search_knowledge` trả `found=false`, bot từ chối lịch sự và gợi ý chủ đề khác | Có. `voice-agent eval`: 4/5 câu ngoài phạm vi trả `found=false`; câu "kết quả trận bóng đá" khớp nhầm mục bảo lưu (xem Lỗi 3 trong `docs/EVALUATION.md`). Bằng giọng nói ở CP4: câu "giá vé gửi xe máy" bị từ chối đúng ở cả 4 cấu hình |
-| STT nghe sai / câu mơ hồ | Bot hỏi lại một câu ngắn để làm rõ (theo quy tắc 6 trong `prompts.py`) | Có. Ở CP4, cấu hình #2 và #3 có lượt STT ra chữ nước ngoài; bot hỏi lại và không đoán câu trả lời |
-| Người dùng ngắt lời | Khi `ALLOW_INTERRUPTIONS=true`, Silero VAD phát hiện giọng nói mới và dừng phát TTS ngay lập tức | TODO |
+| Câu hỏi ngoài tài liệu | `search_knowledge` trả `found=false`, bot từ chối lịch sự và gợi ý chủ đề khác | Có. `voice-agent eval`: 4/5 câu ngoài phạm vi trả `found=false`; câu "kết quả trận bóng đá" khớp nhầm mục bảo lưu (xem Lỗi 3 trong `docs/EVALUATION.md`). Bằng giọng nói ở CP4: câu "giá vé gửi xe máy" bị từ chối đúng ở cả 4 cấu hình. CP5 (phiên `d405e161`): từ chối đúng 5/5 câu ngoài phạm vi, kể cả câu bóng đá |
+| STT nghe sai / câu mơ hồ | Bot hỏi lại một câu ngắn để làm rõ (theo quy tắc 6 trong `prompts.py`) | Có. Ở CP4, cấu hình #2 và #3 có lượt STT ra chữ nước ngoài; bot hỏi lại và không đoán câu trả lời. CP5: bot hỏi lại ở các lượt STT ra chữ Hán, nhưng một lượt nghe sai giống câu hợp lệ ("Gần mấy phẩy. Thì vào học mà.") thì bot trả lời luôn sang chủ đề khác (Lỗi 1 trong `docs/EVALUATION.md`) |
+| Người dùng ngắt lời | Khi `ALLOW_INTERRUPTIONS=true`, Silero VAD phát hiện giọng nói mới và dừng phát TTS ngay lập tức | Có. CP5: nói chen khi bot đang trả lời về tốt nghiệp, bot dừng ngay cả 2 lần thử (log ghi `interrupted: true`). Tuy vậy câu chen ngắn "thôi, cho em hỏi học phí" bị STT nghe thành chữ Hán nên bot phải hỏi lại; nói đủ câu thì bot trả lời đúng |
 | Provider lỗi 401/429/timeout | `voice-agent check --online` phát hiện trước khi chạy; khi runtime cần kiểm tra log terminal và key/quota | Một phần. `tests/test_config.py` kiểm tra thiếu key hoặc key mẫu bị báo lỗi trước khi chạy. Chưa gặp 429/timeout thật trong các phiên đo |
-| Người dùng im lặng lâu | Bot giữ kết nối chờ lượt mới; không tự bịa câu trả lời | TODO |
+| Người dùng im lặng lâu | Bot giữ kết nối chờ lượt mới; không tự bịa câu trả lời | Có. CP5: im lặng khoảng 50 giây, bot không nói gì và kết nối vẫn còn; bot vẫn nghe và phản hồi câu hỏi tiếp theo (câu đó bị STT nghe sai, xem `docs/EVALUATION.md`) |
 
 ## 6. Reproducibility
 
