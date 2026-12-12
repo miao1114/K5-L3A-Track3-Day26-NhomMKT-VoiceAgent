@@ -65,9 +65,17 @@ mình, rồi tự viết.
 
 ## NguyenTranAnhKhoi-2A202603422
 
-- Phần việc đã làm: *(Cập nhật sau khi hoàn thành CP3 & CP4)*
-- Commit / file chính: `eval/questions.json`, `ARCHITECTURE.md` (Mục 4 & 6)
-- Điều học được: *(Cập nhật sau khi hoàn thành)*
+- **Phần việc đã làm:**
+  - CP3: viết lại `eval/questions.json` thành 24 câu (19 trong phạm vi, phủ đủ 16 mục; 5 ngoài phạm vi), gồm văn nói, từ đồng nghĩa và câu không dấu.
+  - CP3: bộ 16 câu ban đầu đạt 94% (15/16) nhưng nhiều câu gần trùng heading; bộ 24 câu mới chỉ đạt 75% (18/24). Bổ sung từ đồng nghĩa vào 6 heading của `knowledge/faq.md`, đạt 92% (22/24).
+  - CP3: thử `KB_MIN_SCORE` 0.15 / 0.2 / 0.25 / 0.3, kết quả lần lượt 88% / 92% / 75% / 62%, nên giữ 0.2. `KB_TOP_K` không ảnh hưởng chỉ số này vì eval chỉ xét kết quả đầu tiên.
+  - CP3: còn 2 câu sai, giữ lại trong bộ eval: "muốn ra trường thì phải đủ những gì" (không tìm thấy) và "kết quả trận bóng đá tối qua thế nào" (khớp nhầm chữ "kết quả" ở mục bảo lưu). Trên 17 câu kiểm chứng riêng (`voice-agent eval --path eval/heldout.json`), số câu đúng chỉ tăng từ 7 lên 9.
+  - CP4: viết `src/voice_agent/latency.py`, lệnh `voice-agent latency` và `tests/test_latency.py` để đo latency và số lần bị cắt lời tự động.
+  - CP4: *(Cập nhật sau khi đo đủ 4 cấu hình bằng giọng nói)*
+- **Commit / file chính:** `eval/questions.json`, `knowledge/faq.md` (heading), `src/voice_agent/latency.py`, `tests/test_latency.py`, `ARCHITECTURE.md` (Mục 4 & 6)
+- **Điều học được:**
+  - Điểm eval cao chưa chắc là retrieval tốt: câu hỏi càng giống heading thì điểm càng đẹp. Tìm kiếm từ khóa yếu với từ đồng nghĩa, và thêm từ vào heading này có thể kéo nhầm câu của heading khác.
+  - *(Bổ sung trade-off độ trễ và cắt lời sau CP4)*
 
 ## NguyenNghiemKhanhTiep-2A2026
 

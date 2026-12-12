@@ -1,4 +1,4 @@
-"""CLI: voice-agent {check, ask, eval, run, submission-check}."""
+"""CLI: voice-agent {check, ask, eval, run, latency, submission-check}."""
 
 from __future__ import annotations
 
@@ -7,11 +7,14 @@ import os
 import re
 import subprocess
 import sys
+from pathlib import Path
 
 from .config import PROJECT_ROOT, ConfigError, load_config
 from .evaluation import accuracy, load_cases, run_eval
 from .knowledge import KnowledgeBase
+from .latency import summarize
 from .tools import search_knowledge
+from .transcript import LOG_DIR
 
 EVAL_PATH = PROJECT_ROOT / "eval" / "questions.json"
 
@@ -129,6 +132,26 @@ def cmd_run(args: argparse.Namespace) -> int:
     return subprocess.call(cmd, env=os.environ.copy())
 
 
+def cmd_latency(args: argparse.Namespace) -> int:
+    """In latency và số lần nghi bị cắt lời của từng phiên, cũ trước mới sau."""
+    paths = args.paths or sorted(
+        LOG_DIR.glob("transcript-*.jsonl"), key=lambda p: p.stat().st_mtime
+    )
+    sessions = [s for s in map(summarize, paths) if s["turns"]]
+    if not sessions:
+        print("Chưa có số đo. Chạy `voice-agent run`, hỏi vài câu rồi thử lại.")
+        return 1
+    for s in sessions:
+        print(f"Phiên {s['session']}: " + ", ".join(f"{k}={v}" for k, v in s["config"].items()))
+        ttfb = " ".join(f"{kind.upper()}={secs:.2f}s" for kind, secs in s["ttfb"].items())
+        print(f"  {s['turns']} lượt | TB {s['mean']:.2f}s | p90 {s['p90']:.2f}s | TTFB TB {ttfb}")
+        print(f"  Nghi bị cắt lời: {s['cutoffs']} (đối chiếu lại với thực tế)")
+        if args.turns:
+            for r in s["dialog"]:
+                print(f"    {r['role']:<9} {r['text']}")
+    return 0
+
+
 def has_video_link(text: str) -> bool:
     """Có link file Google Drive không (chỉ kiểm tra dạng link, không kiểm tra quyền xem)."""
     return DRIVE_FILE_LINK.search(text) is not None
@@ -218,6 +241,11 @@ def build_parser() -> argparse.ArgumentParser:
     run.add_argument("--host", default="localhost")
     run.add_argument("--port", type=int, default=7860)
     run.set_defaults(func=cmd_run)
+
+    lat = sub.add_parser("latency", help="Tổng hợp latency từ logs/transcript-*.jsonl")
+    lat.add_argument("paths", nargs="*", type=Path, help="Mặc định: mọi transcript trong logs/")
+    lat.add_argument("--turns", action="store_true", help="In từng lượt để chấm đúng/sai")
+    lat.set_defaults(func=cmd_latency)
 
     sub.add_parser("submission-check", help="Checklist trước khi nộp bài").set_defaults(
         func=cmd_submission_check

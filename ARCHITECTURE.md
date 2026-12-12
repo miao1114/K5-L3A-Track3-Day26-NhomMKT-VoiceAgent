@@ -51,15 +51,31 @@ Loa ◄── WebRTC ◄──────── TTS ◄──┘
 
 ## 4. Thí nghiệm tuning
 
-Đo latency = từ lúc ngừng nói đến lúc nghe tiếng đầu tiên của bot (bấm giờ hoặc đọc TTFB
-trong log). Mỗi cấu hình hỏi cùng ≥ 5 câu. *(Phần này do Thành viên 2 thực hiện ở CP4.)*
+**Cách đo.** `src/voice_agent/latency.py` gắn `UserBotLatencyObserver` của Pipecat vào pipeline và
+ghi từng lượt vào `logs/transcript-*.jsonl`; `voice-agent latency --turns` in trung bình, p90 và TTFB
+của STT/LLM/TTS cho mỗi phiên.
+
+- *Latency*: từ lúc người dùng thật sự ngừng nói (gồm cả `VAD_STOP_SECS`) đến lúc bot bắt đầu phát
+  tiếng ở server, chưa gồm thời gian trình duyệt phát ra loa.
+- *Bị cắt lời*: người dùng nói tiếp trong vòng 2 giây sau khi agent cho là đã hết lượt; người đo
+  đối chiếu lại bằng tai.
+
+**Bộ câu hỏi chung.** Mỗi cấu hình là một phiên mới, hỏi đúng 6 câu sau qua micro, mỗi lần chỉ đổi
+một tham số:
+
+1. "Hạn chót đóng học phí là khi nào?"
+2. "Ờ… cho em hỏi… *(dừng khoảng 1 giây)* … mất thẻ sinh viên thì cấp lại ở đâu?" (câu thử cắt lời)
+3. "Nghỉ học bao nhiêu buổi thì bị cấm thi?"
+4. "Cần mấy phẩy thì được học bổng vậy ạ?"
+5. "Em muốn đổi sang ngành khác thì cần điều kiện gì?"
+6. "Giá vé gửi xe máy trong trường là bao nhiêu?" (ngoài phạm vi, phải từ chối)
 
 | # | Thay đổi so với baseline | Latency TB (s) | Số lần bị cắt lời | Đúng / tổng | Nhận xét |
 | --- | --- | ---: | ---: | ---: | --- |
 | 0 | Baseline (`.env.example`) | TODO | TODO | TODO | TODO |
-| 1 | TODO | TODO | TODO | TODO | TODO |
-| 2 | TODO | TODO | TODO | TODO | TODO |
-| 3 | TODO | TODO | TODO | TODO | TODO |
+| 1 | `VAD_STOP_SECS=0.6` | TODO | TODO | TODO | TODO |
+| 2 | `VAD_STOP_SECS=1.0` | TODO | TODO | TODO | TODO |
+| 3 | `LLM_MODEL=gpt-4.1` | TODO | TODO | TODO | TODO |
 
 Kết luận cấu hình chốt và trade-off: TODO
 
@@ -82,4 +98,7 @@ Kết luận cấu hình chốt và trade-off: TODO
   - Đánh giá retrieval offline: `voice-agent eval`
   - Kiểm tra cấu hình & API key: `voice-agent check --online`
   - Khởi chạy server WebRTC: `voice-agent run` (truy cập `http://localhost:7860/client`)
-- **Phần cứng/mạng khi đo latency:** TODO (Thành viên 2 & 3 bổ sung thông số máy và mạng khi chạy đo thực tế ở CP4/CP5).
+  - Tổng hợp latency từ transcript: `voice-agent latency --turns`
+- **Phần cứng/mạng của máy đo CP4:** Dell G15 5511 (Intel Core i5-11400H, 16 GB RAM), Windows 11 Pro
+  build 26300, Python 3.12.10, `pipecat-ai` 1.18.0; Wi-Fi 6 Intel AX201, link 144 Mbps. Bắt tay TCP tới
+  `api.openai.com` 46–68 ms (3 lần đo bằng `curl`). Server và trình duyệt chạy cùng máy (`localhost`).
