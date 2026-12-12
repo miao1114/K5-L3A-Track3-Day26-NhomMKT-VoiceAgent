@@ -1,0 +1,19 @@
+[
+  {"question": "rút bớt một môn giữa kỳ có được không", "expect": "Làm sao để rút học phần hoặc hủy, bỏ môn sau khi đã đăng ký?"},
+  {"question": "không học nổi môn này muốn xin rút", "expect": "Làm sao để rút học phần hoặc hủy, bỏ môn sau khi đã đăng ký?"},
+  {"question": "học phí chuyển khoản vào đâu", "expect": "Đóng học phí bằng cách nào, hạn chót là bao giờ và nộp tiền học trễ thì sao?"},
+  {"question": "quên đóng tiền học thì sao", "expect": "Đóng học phí bằng cách nào, hạn chót là bao giờ và nộp tiền học trễ thì sao?"},
+  {"question": "em muốn nghỉ học một năm rồi quay lại học tiếp", "expect": "Điều kiện để xin bảo lưu kết quả học tập hoặc tạm nghỉ học là gì?"},
+  {"question": "đang ốm nặng muốn dừng học một kỳ", "expect": "Điều kiện để xin bảo lưu kết quả học tập hoặc tạm nghỉ học là gì?"},
+  {"question": "khi nào thì em được ra trường", "expect": "Sinh viên năm cuối cần điều kiện gì để được xét tốt nghiệp ra trường?"},
+  {"question": "thieu chung chi ngoai ngu co tot nghiep duoc khong", "expect": "Sinh viên năm cuối cần điều kiện gì để được xét tốt nghiệp ra trường?"},
+  {"question": "muốn sang khoa khác học thì làm thế nào", "expect": "Sinh viên muốn chuyển ngành, đổi sang ngành khác cần đáp ứng yêu cầu gì?"},
+  {"question": "xin doi nganh can diem may", "expect": "Sinh viên muốn chuyển ngành, đổi sang ngành khác cần đáp ứng yêu cầu gì?"},
+  {"question": "vắng học mấy buổi thì bị cấm thi", "expect": "Quy định về điểm danh, vắng mặt hay nghỉ học tối đa bao nhiêu buổi thì bị cấm thi?"},
+  {"question": "bị sốt thì lên phòng nào trong trường", "expect": "Dịch vụ y tế và tư vấn tâm lý sinh viên hoạt động ở đâu?"},
+  {"question": "giá vàng hôm nay", "expect": null},
+  {"question": "kết quả xổ số miền bắc", "expect": null},
+  {"question": "trường có sân bóng đá không", "expect": null},
+  {"question": "đổi tiền đô ở đâu", "expect": null},
+  {"question": "căng tin bán món gì", "expect": null}
+]
